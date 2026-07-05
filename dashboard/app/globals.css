@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg-void: #f8fafc;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #ffffff;
+  --color-border-card: #e5e7eb;
+  --color-border-focus: #3b82f6;
+  --color-brand-indigo: #3b82f6;
+  --color-status-success: #3b82f6;
+  --color-status-warning: #ef4444;
+  --color-status-info: #3b82f6;
+  --color-status-error: #ef4444;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-void);
+    color: #111827;
+    font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Glassmorphism Panel styles - converted to solid white for high contrast */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid var(--color-border-card);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #ffffff;
+  border: 1px solid var(--color-border-card);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+.glass-card-hover:hover {
+  border-color: var(--color-border-focus);
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(59, 130, 246, 0.08);
+}
+
+/* Flow line animations */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.flow-edge-animate {
+  stroke-dasharray: 8 4;
+  animation: flow-dash 1.5s linear infinite;
+}
+
+/* Glimmer effect for saving numbers */
+@keyframes text-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    to right,
+    #111827 20%,
+    var(--color-brand-indigo) 40%,
+    #3b82f6 60%,
+    #111827 80%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: text-shine 3s linear infinite;
+}
+
+/* Custom Scrollbar for modern developer look */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* Grid overlay background */
+.grid-bg-overlay {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}

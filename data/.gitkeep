@@ -1,0 +1,2 @@
+# data directory — SQLite files are created here at runtime
+# This file keeps the directory tracked by git while the .db files are ignored.
